@@ -12,31 +12,8 @@
   </head>
 
   <body>
-    <div class="mobile-menu-button">
-      <div class="lines-button" onclick="buttonToggle(this)" role="button" tabindex="0" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
-        <span class="lines">
-          <span></span>
-        </span>
-        <div id="menu">
-          <div class="menu-list">
-            <ul>
-              <li class="menu-item">
-                <a href="./home.html">Home</a>
-              </li>
-              <li class="menu-item">
-                <a href="./training.html">Training Types</a>
-              </li>
-              <li class="menu-item">
-                <a href="recipies.html">Recipes</a>
-              </li>
-              <li class="menu-item">
-                <a href="./retreat.html">Yoga Retreat</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div data-include="partials/header.html"></div>
+    <script src="./includes.js"></script>
     <div class="blue-bg">
       <div class="indexbasedecoration">
         <h1>Lemon Ginger Chicken with Pineapple Mango Salsa</h1>
@@ -142,23 +119,7 @@
         
       </div>
 </div>
-    <footer>© 2026 Nagini Yoga &amp; Personal Training, Reading, UK</footer>
+    <div data-include="partials/footer.html"></div>
 
-    <script>
-      function buttonToggle(x) {
-        x.classList.toggle("toggle");
-        var open = x.classList.contains("toggle");
-        x.setAttribute("aria-expanded", open ? "true" : "false");
-        x.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      }
-      document.querySelectorAll(".lines-button").forEach(function (el) {
-        el.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
-            e.preventDefault();
-            buttonToggle(el);
-          }
-        });
-      });
-    </script>
-  </body>
+</body>
 </html>
