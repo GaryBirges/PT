@@ -33,3 +33,26 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+function showMore() {
+  var div = document.getElementById("shrinkthisdiv");
+  var arrow = document.getElementById("arrow-id");
+  if (div) div.classList.toggle("expand-div");
+  if (arrow) arrow.classList.toggle("arrow-class");
+}
+
+document.addEventListener("click", function (e) {
+  var link = e.target.closest("[data-calendly]");
+  if (link) {
+    if (window.Calendly && typeof Calendly.initPopupWidget === "function") {
+      e.preventDefault();
+      Calendly.initPopupWidget({ url: link.getAttribute("data-calendly") });
+    }
+    // Calendly script not loaded yet: let the href navigate (graceful fallback)
+  }
+  var btn = e.target.closest("[data-showmore]");
+  if (btn) {
+    e.preventDefault();
+    showMore();
+  }
+});

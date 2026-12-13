@@ -18,15 +18,6 @@
       type="text/javascript"
       async
     ></script>
-    <script>
-      const showMore = () => {
-        console.log("div");
-        const div = document.getElementById("shrinkthisdiv");
-        div.classList.toggle("expand-div");
-        const arrow = document.getElementById("arrow-id");
-        arrow.classList.toggle("arrow-class");
-      };
-    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,12 +81,7 @@
           <div class="button">
             <a
               href="https://calendly.com/eudoxia87"
-              onclick="
-                Calendly.initPopupWidget({
-                  url: 'https://calendly.com/eudoxia87/4-day-menopause-support-coaching',
-                });
-                return false;
-              "
+              data-calendly="https://calendly.com/eudoxia87/4-day-menopause-support-coaching"
               >Book here</a
             >
           </div>
@@ -164,7 +150,7 @@
         </div>
 
         <div id="arrow-id">
-          <button onclick="showMore()" class="arrowStyle">
+          <button data-showmore class="arrowStyle">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
               <!--!Font Awesome Free v7.0.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
               <path
@@ -255,12 +241,7 @@
           <div class="button">
             <a
               href="https://calendly.com/eudoxia87"
-              onclick="
-                Calendly.initPopupWidget({
-                  url: 'https://calendly.com/eudoxia87/kettlebell-workout',
-                });
-                return false;
-              "
+              data-calendly="https://calendly.com/eudoxia87/kettlebell-workout"
               >Book Here</a
             >
           </div>
@@ -345,7 +326,7 @@
               <p class="oblique-text">Book your FREE consultation</p>
               <div>
                 <div class="button">
-                  <a href="https://calendly.com/eudoxia87" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/eudoxia87/consultation'});return false;">Book here</a>
+                  <a href="https://calendly.com/eudoxia87" data-calendly="https://calendly.com/eudoxia87/consultation">Book here</a>
                 </div>
               </div>
             </div>
