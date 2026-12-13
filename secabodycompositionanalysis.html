@@ -29,7 +29,7 @@
 
   <body class="inter-textfamily">
     <div class="mobile-menu-button">
-      <div class="lines-button" onclick="buttonToggle(this)">
+      <div class="lines-button" onclick="buttonToggle(this)" role="button" tabindex="0" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
         <span class="lines"><span></span> </span>
 
         <div>
@@ -56,7 +56,7 @@
     </div>
 
     <div class="xl-text">
-      <h2>KNOW YOUR FULL BODY COMPOSITION</h2>
+      <h1>KNOW YOUR FULL BODY COMPOSITION</h1>
     </div>
 
     <div class="seca-wrapper">
@@ -153,7 +153,7 @@
     <!-- seca Body Composition Analysis     -->
 
     <div class="flex">
-      <h1>Frequently Asked Questions</h1>
+      <h2>Frequently Asked Questions</h2>
     </div>
 
     <div class="faq-section">
@@ -201,7 +201,18 @@
     <script>
       function buttonToggle(x) {
         x.classList.toggle("toggle");
+        var open = x.classList.contains("toggle");
+        x.setAttribute("aria-expanded", open ? "true" : "false");
+        x.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       }
+      document.querySelectorAll(".lines-button").forEach(function (el) {
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+            e.preventDefault();
+            buttonToggle(el);
+          }
+        });
+      });
     </script>
   </body>
 </html>

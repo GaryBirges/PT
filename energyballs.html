@@ -16,7 +16,7 @@
 
   <body>
     <div class="mobile-menu-button">
-      <div class="lines-button" onclick="buttonToggle(this)">
+      <div class="lines-button" onclick="buttonToggle(this)" role="button" tabindex="0" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
         <span class="lines">
           <span></span>
         </span>
@@ -42,7 +42,7 @@
     </div>
 
     <div class="blue-bg">
-      <h2 class="indexbasedecoration">Energy Balls</h2>
+      <h1 class="indexbasedecoration">Energy Balls</h1>
       <div class="textstyle">
         <div class="recipe">
           <div>
@@ -82,7 +82,18 @@
     <script>
       function buttonToggle(x) {
         x.classList.toggle("toggle");
+        var open = x.classList.contains("toggle");
+        x.setAttribute("aria-expanded", open ? "true" : "false");
+        x.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       }
+      document.querySelectorAll(".lines-button").forEach(function (el) {
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+            e.preventDefault();
+            buttonToggle(el);
+          }
+        });
+      });
     </script>
   </body>
 </html>
